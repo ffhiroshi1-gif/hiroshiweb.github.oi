@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créditos - HiroshiWeb</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #f0f4f8, #dfe9f3);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: #2575fc;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .credit-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .credit-box p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      background-color: #4a90e2;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+    }
+
+    button:hover {
+      background-color: #357abd;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Créditos</h1>
+
+  <div class="credit-box">
+    <p>Esta página web fue creada con esfuerzo, dedicación y creatividad por:</p>
+
+    <p class="highlight">Hiroshi</p>
+    <p>Edad: 12 años</p>
+
+    <p>¡Gracias por visitar HiroshiWeb!</p>
+
+    <button onclick="window.location.href='pagina2.html'">Volver al Inicio</button>
+  </div>
+
+</body>
+</html>

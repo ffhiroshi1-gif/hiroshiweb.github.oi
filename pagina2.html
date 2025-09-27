@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HiroshiWeb - Página Principal con Sidebar</title>
+  <style>
+    /* Reset y estilos base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden; /* Evita scroll horizontal */
+      animation: fadeIn 1.5s ease forwards;
+      opacity: 0;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Sidebar ubicada abajo a la izquierda, desplegando hacia arriba */
+    .sidebar {
+      position: fixed;
+      bottom: -300px; /* Oculta hacia abajo */
+      left: 15px;
+      width: 250px;
+      height: 300px;
+      background-color: #2575fc;
+      color: white;
+      padding-top: 20px;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.3);
+      transition: bottom 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+    }
+
+    .sidebar.active {
+      bottom: 60px; /* Se despliega hacia arriba, dejando espacio para botón */
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Botón para abrir/cerrar sidebar abajo a la izquierda */
+    .toggle-btn {
+      position: fixed;
+      bottom: 15px;
+      left: 15px; /* Abajo a la izquierda */
+      background-color: #2575fc;
+      border: none;
+      color: white;
+      padding: 12px 18px;
+      font-size: 1.25rem;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 1100;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease, transform 0.3s ease, bottom 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-btn:hover {
+      background-color: #1b54b8;
+      transform: scale(1.1);
+    }
+
+    .toggle-btn.active {
+      bottom: 370px; /* Se mueve arriba cuando sidebar está abierta */
+    }
+
+    /* Contenido principal */
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      transition: margin-bottom 0.3s ease;
+      margin-bottom: 0;
+    }
+
+    main.shifted {
+      margin-bottom: 360px; /* Para que no quede tapado por la sidebar desplegada */
+    }
+
+    header {
+      background-color: #2575fc;
+      color: white;
+      padding: 20px 40px;
+      text-align: center; /* Título centrado */
+      font-size: 2rem;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(37, 117, 252, 0.4);
+      margin: 0 auto 30px;
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    h2 {
+      color: #2575fc;
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background-color: #90ee90; /* Verde claro */
+      border: none;
+      padding: 15px 35px;
+      font-size: 1.25rem;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(144, 238, 144, 0.6);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      color: #034003;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    button:hover {
+      background-color: #76c776;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(118, 199, 118, 0.8);
+    }
+
+    /* Estilos para la imagen */
+    .main-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(37, 117, 252, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .main-image:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #666;
+      background-color: #e2e8f0;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+      margin-top: 40px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Botón toggle para sidebar -->
+  <button class="toggle-btn" id="toggleBtn" aria-label="Abrir menú">&#9776;</button>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar" aria-label="Menú lateral">
+    <a href="#" data-action="inicio">Inicio</a>
+    <a href="#" data-action="perfil">Perfil</a>
+    <a href="#" data-action="configuracion">Configuración</a>
+    <a href="#" data-action="Soporte">Soporte</a>
+    <a href="#" data-action="cerrarSesion">HiroshiWeb</a>
+  </nav>
+
+  <header id="header">
+    HiroshiWeb
+  </header>
+
+  <main id="mainContent">
+    <h2>¡Bienvenido a la página principal!</h2>
+
+    <p>
+      Gracias por visitar HiroshiWeb. Aquí podrás encontrar contenido interesante, recursos útiles y mucho más.
+      Navega por nuestro sitio y descubre todo lo que hemos preparado para ti.
+    </p>
+
+    <button onclick="volver()">Soporte tecnico</button>
+
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Imagen representativa" class="main-image" />
+  </main>
+
+  <footer id="footer">
+    &copy; 2025 HiroshiWeb. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+      mainContent.classList.toggle('shifted');
+      toggleBtn.classList.toggle('active');
+    });
+
+    // Manejar acciones de la sidebar
+    sidebar.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const action = link.getAttribute('data-action');
+        switch(action) {
+          case 'inicio':
+            window.location.href = 'ok.html';
+            break;
+          case 'perfil':
+            window.location.href = 'perfil.html';
+            break;
+          case 'configuracion':
+            window.location.href = 'config.html';
+            break;
+          case 'Soporte':
+            window.location.href = 'ayuda.html';
+            break;
+          case 'cerrarSesion':
+            window.location.href = 'iniciosecion.html';
+            break;
+        }
+      });
+    });
+
+    function volver() {
+      window.location.href = 'ayuda.html'; // Cambia si tu página bienvenida tiene otro nombre
+    }
+  </script>
+</body>
+</html>

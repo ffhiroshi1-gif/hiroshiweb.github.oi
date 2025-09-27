@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HiroshiWeb - Perfil de Usuario</title>
+  <style>
+    /* Reset y estilos base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .profile-container {
+      background: white;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(37, 117, 252, 0.3);
+      padding: 30px 40px;
+      text-align: center;
+      animation: slideUp 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+      border: 4px solid #90ee90;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-image:hover {
+      transform: scale(1.1);
+    }
+
+    h1 {
+      color: #2575fc;
+      margin-bottom: 5px;
+      font-weight: 700;
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-weight: 500;
+      color: #90ee90;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .profile-info {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .profile-info div {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .profile-info strong {
+      color: #2575fc;
+      display: inline-block;
+      width: 110px;
+    }
+
+    button {
+      background-color: #90ee90;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(144, 238, 144, 0.6);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      color: #034003;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #76c776;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(118, 199, 118, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <section class="profile-container" role="main" aria-label="Perfil de usuario">
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa8FKreDgScr8nqPHgyn3Ykmw94cJMuVU4ow&s"
+      alt="Foto de perfil de usuario"
+      class="profile-image"
+    />
+    <h1 id="nombreUsuario">Modo Usuario</h1>
+    <h2 id="userHandle">Prueba de hosting</h2>
+
+    <p id="descripcion">Vaya una persona Nueva, esperamos que la pases bien.</p>
+
+    <div class="profile-info">
+      <div><strong>Email:</strong> <span id="emailUsuario">???</span></div>
+      <div><strong>Teléfono:</strong> <span id="telefonoUsuario">???</span></div>
+      <div><strong>Ubicación:</strong> <span id="ubicacionUsuario">???</span></div>
+      <div><strong>Miembro desde:</strong> <span id="fechaUsuario">???</span></div>
+    </div>
+
+    <button onclick="volver()">← Volver</button>
+  </section>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+      const profile = document.querySelector('.profile-container');
+      profile.style.opacity = '1';
+      profile.style.transform = 'translateY(0)';
+
+      // Cargar datos del usuario desde localStorage
+      const usuario = localStorage.getItem('usuario') || 'Invitado';
+      document.getElementById('nombreUsuario').textContent = usuario;
+      document.getElementById('userHandle').textContent = '@' + usuario.toLowerCase();
+
+      // Aquí podrías agregar más campos si los guardas en localStorage
+      // Por ejemplo:
+      // document.getElementById('emailUsuario').textContent = localStorage.getItem('email') || 'No disponible';
+    });
+
+    function volver() {
+      window.location.href = 'pagina2.html'; // Vuelve a la página anterior
+    }
+  </script>
+</body>
+</html>

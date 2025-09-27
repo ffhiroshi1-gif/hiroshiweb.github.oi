@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HiroshiWeb - Configuraciones</title>
+  <style>
+    /* Reset y base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 40px 20px;
+      animation: fadeIn 0.7s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to {opacity:1;}
+    }
+
+    h1 {
+      text-align: center;
+      color: #2575fc;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .settings-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      padding: 30px 40px;
+      box-shadow: 0 10px 25px rgba(37, 117, 252, 0.2);
+    }
+
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .setting:last-child {
+      border-bottom: none;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #90ee90;
+      box-shadow: 0 0 8px #76c776;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Label text */
+    .description {
+      max-width: 280px;
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* Botón guardar */
+    button.save-btn {
+      margin-top: 30px;
+      background-color: #90ee90;
+      border: none;
+      padding: 12px 40px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(144, 238, 144, 0.6);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      color: #034003;
+      font-weight: bold;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button.save-btn:hover {
+      background-color: #76c776;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(118, 199, 118, 0.8);
+    }
+
+    /* Botón para ir a la página2 */
+    button#go {
+      background-color: #4a90e2;
+      margin-top: 10px;
+      border: none;
+      padding: 12px 40px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(74, 144, 226, 0.6);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      color: white;
+      font-weight: bold;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button#go:hover {
+      background-color: #357abd;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(53, 122, 189, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <h1>Configuraciones</h1>
+  <section class="settings-container" role="main" aria-label="Opciones de configuración">
+    <form id="settingsForm">
+
+      <div class="setting">
+        <div>
+          <label for="notificaciones">Notificaciones</label>
+          <div class="description">Activa para recibir notificaciones sobre novedades.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="notificaciones" name="notificaciones" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting">
+        <div>
+          <label for="modoOscuro">Modo estudiante</label>
+          <div class="description">Bloquear ciertas acciones.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="modoOscuro" name="modoOscuro" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting">
+        <div>
+          <label for="sonidos">Sonidos</label>
+          <div class="description">Activa o desactiva sonidos de la interfaz.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="sonidos" name="sonidos" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting">
+        <div>
+          <label for="autoActualizar">Auto Actualizar</label>
+          <div class="description">Actualiza automáticamente la información en la página.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoActualizar" name="autoActualizar" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button type="submit" class="save-btn" aria-label="Guardar configuraciones">Guardar</button>
+
+      <button type="button" id="go" aria-label="Ir a la página 2">Pagina Principal</button>
+
+
+    </form>
+  </section>
+
+  <script>
+    // Cargar configuraciones guardadas al cargar la página
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+
+      const settings = ['notificaciones', 'modoOscuro', 'sonidos', 'autoActualizar'];
+
+      settings.forEach(setting => {
+        const saved = localStorage.getItem('config_' + setting);
+        if (saved === 'true') {
+          document.getElementById(setting).checked = true;
+          if(setting === 'modoOscuro') {
+            document.body.style.backgroundColor = '#121212';
+            document.body.style.color = '#e0e0e0';
+          }
+        }
+      });
+    });
+
+    // Guardar configuraciones al enviar formulario
+    document.getElementById('settingsForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const settings = ['notificaciones', 'modoOscuro', 'sonidos', 'autoActualizar'];
+
+      settings.forEach(setting => {
+        const isChecked = document.getElementById(setting).checked;
+        localStorage.setItem('config_' + setting, isChecked);
+      });
+
+      // Aplicar modo oscuro inmediatamente
+      const modoOscuro = document.getElementById('modoOscuro').checked;
+      if (modoOscuro) {
+        document.body.style.backgroundColor = '#121212';
+        document.body.style.color = '#e0e0e0';
+      } else {
+        document.body.style.backgroundColor = '#f0f4f8';
+        document.body.style.color = '#333';
+      }
+
+      alert('Configuraciones guardadas.');
+    });
+
+ document.getElementById('go').addEventListener('click', () => {
+  window.location.href = 'pagina2.html';
+});
+
+  </script>
+</body>
+</html>
